@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kore Dizisi İzleme Listem</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-image: linear-gradient(120deg, #ffecd2 0%, #fcb69f 45%, #d4a5ff 100%);
+        min-height: 100vh;
+        padding: 40px 20px;
+        color: #333;
+      }
+      .ana-kapsayici {
+        max-width: 1280px;
+        margin: 0 auto;
+        text-align: center;
+      }
+      .mor-baslik {
+        font-size: 2.5rem;
+        font-weight: 800;
+        background: linear-gradient(45deg, #ff512f, #8e2de2);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 8px;
+      }
+      .alt-aciklama {
+        color: #555;
+        margin-bottom: 30px;
+        font-size: 1.05rem;
+      }
+      /* Ekleme Formu Kutusu */
+      .form-kutu {
+        background: rgba(255, 255, 255, 0.94);
+        border-radius: 16px;
+        box-shadow: 0 10px 25px rgba(138, 43, 226, 0.12);
+        overflow: hidden;
+        margin: 0 auto 40px auto;
+        max-width: 850px;
+      }
+      .form-ust {
+        background: linear-gradient(45deg, #ff512f, #8e2de2);
+        color: white;
+        font-weight: bold;
+        padding: 14px;
+        font-size: 1.1rem;
+      }
+      .form-icerik {
+        padding: 24px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: center;
+        align-items: flex-end;
+      }
+      .form-grup {
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+        flex: 1;
+        min-width: 160px;
+      }
+      .form-grup label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: #444;
+      }
+      .form-grup input,
+      .form-grup select {
+        padding: 10px 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        outline: none;
+      }
+      .form-grup input:focus,
+      .form-grup select:focus {
+        border-color: #8e2de2;
+      }
+      .mor-buton {
+        background: linear-gradient(45deg, #ff512f, #8e2de2);
+        border: none;
+        color: white;
+        padding: 11px 24px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 0.95rem;
+        transition: opacity 0.2s;
+      }
+      .mor-buton:hover {
+        opacity: 0.9;
+      }
+      /* Yan Yana 3'lü Kart Izgarası */
+      .kart-izgara {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        margin-top: 20px;
+      }
+      @media (max-width: 768px) {
+        .kart-izgara {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 500px) {
+        .kart-izgara {
+          grid-template-columns: 1fr;
+        }
+      }
+      /* Kareye Yakın Şık Dizi Kartı */
+      .ozel-kart {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 16px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .ozel-kart:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 14px 28px rgba(138, 43, 226, 0.18);
+      }
+      .kart-resim {
+        width: 100%;
+        height: 340px;
+        object-fit: contain;
+        background: linear-gradient(135deg, #fff5f0 0%, #f3e8ff 100%);
+        padding-top: 10px;
+      }
+      .kart-govde {
+        padding: 16px;
+        text-align: center;
+      }
+      .rozet {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 8px;
+      }
+      .rozet-izlendi { background-color: #198754; }
+      .rozet-izleniyor { background-color: #f59e0b; color: #222; }
+      .rozet-favori { background-color: #e11d48; }
+      .rozet-izlenecek { background-color: #6c757d; }
+      .kart-baslik {
+        font-size: 1.15rem;
+        font-weight: 700;
+        margin-bottom: 4px;
+        color: #222;
+      }
+      .kart-tur {
+        font-size: 0.85rem;
+        color: #666;
+        margin-bottom: 14px;
+      }
+      .kart-butonlar {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        padding-top: 12px;
+        border-top: 1px solid #eee;
+      }
+      .btn-duzenle, .btn-sil, .btn-iptal {
+        padding: 6px 14px;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        background: transparent;
+        transition: all 0.2s;
+      }
+      .btn-duzenle {
+        border: 1px solid #8e2de2;
+        color: #8e2de2;
+      }
+      .btn-duzenle:hover {
+        background: #8e2de2;
+        color: white;
+      }
+      .btn-sil {
+        border: 1px solid #e11d48;
+        color: #e11d48;
+      }
+      .btn-sil:hover {
+        background: #e11d48;
+        color: white;
+      }
+      .btn-iptal {
+        border: 1px solid #6c757d;
+        color: #6c757d;
+        padding: 10px 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
