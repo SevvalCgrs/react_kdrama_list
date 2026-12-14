@@ -30,6 +30,9 @@ src/
 └── main.jsx         # Uygulama giriş noktası
 
 
+### Netlify Linki
+https://app.netlify.com/projects/react-kdrama-list/overview
+
 📸 Ekran Görüntüsü
 
 ### Dizi Ekleme Ekranı
